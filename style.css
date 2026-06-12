@@ -1,0 +1,181 @@
+*{box-sizing:border-box}
+:root{
+  --bg:#08080b;
+  --ink:#f8f1e7;
+  --muted:rgba(248,241,231,.68);
+  --line:rgba(255,255,255,.17);
+  --glass:rgba(10,10,14,.72);
+  --hot:#ff2d55;
+  --acid:#b7ff38;
+}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+.scene{display:none;position:fixed;inset:0;overflow:hidden}
+.scene.active{display:block}
+
+.noise{position:absolute;inset:-20%;opacity:.08;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:17px 17px;animation:noise .5s steps(2) infinite;pointer-events:none}
+@keyframes noise{to{transform:translate(-18px,11px)}}
+
+#introScene{background:radial-gradient(circle at 25% 20%,rgba(255,45,85,.36),transparent 28%),radial-gradient(circle at 82% 58%,rgba(183,255,56,.16),transparent 30%),#09090d;text-align:center}
+.introInner{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1000px,calc(100vw - 36px));z-index:2}
+.miniArtist{font-size:88px;animation:bounce .75s ease-in-out infinite alternate}
+@keyframes bounce{to{transform:translateY(-12px) rotate(2deg)}}
+.eyebrow{margin:0 0 10px;color:var(--acid);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:950}
+h1{font-size:clamp(46px,10vw,128px);line-height:.78;letter-spacing:-.09em;margin:20px 0 0;font-weight:1000}
+.subtitle{font-size:clamp(18px,2.8vw,34px);font-weight:800;color:var(--muted)}
+.primaryBtn{margin-top:18px;padding:16px 34px;border-radius:999px;background:var(--ink);color:#111;font-weight:950}
+
+.topbar,.paintTop{position:absolute;z-index:30;top:22px;left:24px;right:24px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.topbar>*,.paintTop>*{pointer-events:auto}
+h2{margin:0;font-size:clamp(30px,4vw,58px);letter-spacing:-.06em;line-height:.9}
+.ghostBtn{padding:10px 15px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--line);color:white;backdrop-filter:blur(15px);font-weight:850}
+
+#globeScene{background:radial-gradient(circle at center,rgba(40,96,255,.25),transparent 35%),#05060b}
+#globeWrap{position:absolute;inset:0}
+.cityPanel{position:absolute;z-index:18;right:24px;bottom:24px;display:grid;gap:10px;width:min(400px,calc(100vw - 48px));max-height:min(540px,60vh);overflow:auto}
+.cityCard{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;padding:15px 17px;border-radius:24px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);color:white;backdrop-filter:blur(18px);text-align:left;transition:.2s}
+.cityCard strong{font-size:18px}
+.cityCard span{grid-column:2;color:rgba(248,241,231,.62);font-size:12px;font-weight:750}
+.cityCard:hover{transform:translateY(-3px);background:rgba(255,255,255,.19)}
+.globeHint{position:absolute;z-index:15;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 14px;border-radius:999px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.13);color:rgba(248,241,231,.72);font-size:12px;font-weight:900;pointer-events:none}
+
+.fakeEarth{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,62vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.85),transparent 12%),url("https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg");background-size:cover;box-shadow:inset -45px -50px 80px rgba(0,0,0,.48),0 0 90px rgba(26,117,255,.4);animation:spin 16s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+#wallScene{background:radial-gradient(circle at 18% 30%,rgba(255,45,85,.18),transparent 28%),#111116}
+.wallGrid{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(3,1fr);gap:22px;width:min(1120px,calc(100vw - 40px))}
+.wallCard{position:relative;height:min(540px,62vh);min-height:340px;border-radius:34px;padding:28px;color:white;text-align:left;box-shadow:0 28px 100px rgba(0,0,0,.45);transition:.22s;overflow:hidden;background-size:cover;background-position:center;background-repeat:no-repeat}
+.wallCard:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.42),rgba(0,0,0,.05) 45%,rgba(0,0,0,.20));z-index:1}
+.wallCard:after{content:"REAL WALL";position:absolute;right:18px;top:18px;z-index:2;padding:7px 10px;border-radius:999px;background:rgba(0,0,0,.42);font-size:11px;font-weight:950;color:rgba(255,255,255,.76)}
+.wallCard strong,.wallCard span{position:relative;z-index:2;display:block}
+.wallCard strong{position:absolute;left:24px;bottom:58px;font-size:28px;letter-spacing:-.05em}
+.wallCard span{position:absolute;left:24px;bottom:32px;color:rgba(255,255,255,.72);font-size:13px;font-weight:850}
+.wallCard:hover{transform:translateY(-10px) scale(1.02)}
+
+.wallPhoto{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;z-index:0}
+.wallPhoto:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.08),transparent 22%),linear-gradient(0deg,rgba(0,0,0,.14),rgba(0,0,0,.10));pointer-events:none}
+
+#paintCanvas,#guideCanvas,#cursorCanvas{position:absolute;inset:0;width:100%;height:100%}
+#paintCanvas{z-index:2;opacity:.96;filter:saturate(.98) contrast(1.05)}
+#guideCanvas{z-index:3;pointer-events:none;mix-blend-mode:screen}
+#cursorCanvas{z-index:4;pointer-events:none}
+
+.toolbar{position:fixed;z-index:40;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:min(1180px,calc(100vw - 28px));overflow-x:auto;padding:12px;border:1px solid var(--line);border-radius:28px;background:rgba(10,10,13,.78);backdrop-filter:blur(22px);box-shadow:0 20px 80px rgba(0,0,0,.35)}
+.toolbar button,.toolbar select{height:42px;padding:0 14px;border-radius:16px;background:rgba(255,255,255,.12);color:white;border:1px solid rgba(255,255,255,.16);font-weight:850}
+.toolbar input[type=color]{width:52px;height:42px;border:0;background:transparent}
+.pressureLabel{white-space:nowrap;color:rgba(248,241,231,.72);font-size:13px;font-weight:850}
+.hiddenSelect{display:none}
+.toolBtn.save{background:var(--ink);color:#111}
+.toolBtn.danger{border-color:rgba(255,45,85,.55)}
+
+.capIcons{display:flex;gap:8px;align-items:center}
+.capBtn{height:54px!important;min-width:66px;padding:7px 9px!important;display:grid;place-items:center;gap:3px;border-radius:18px!important}
+.capBtn.active{background:var(--ink)!important;color:#111!important}
+.capBtn em{font-size:10px;font-style:normal;font-weight:950;line-height:1}
+.capIcon{position:relative;width:36px;height:22px;display:block}
+.capIcon:before,.capIcon:after{content:"";position:absolute;border-radius:999px}
+.skinnyIcon:before{left:16px;top:2px;width:4px;height:18px;background:currentColor;opacity:.9}
+.skinnyIcon:after{left:10px;top:7px;width:16px;height:8px;border:1px solid currentColor;opacity:.45}
+.basicIcon:before{left:10px;top:5px;width:16px;height:12px;background:currentColor;opacity:.86}
+.basicIcon:after{left:5px;top:2px;width:26px;height:18px;border:1px solid currentColor;opacity:.35}
+.fatIcon:before{left:3px;top:2px;width:30px;height:18px;background:currentColor;opacity:.82}
+.fatIcon:after{left:0;top:0;width:36px;height:22px;border:1px solid currentColor;opacity:.35}
+.dripIcon:before{left:5px;top:2px;width:26px;height:11px;background:currentColor;opacity:.86}
+.dripIcon:after{left:14px;top:11px;width:8px;height:11px;background:currentColor;border-radius:50% 50% 60% 60%;opacity:.76}
+.glowIcon:before{left:9px;top:2px;width:18px;height:18px;background:currentColor;box-shadow:0 0 12px currentColor,0 0 22px currentColor;opacity:.78}
+.glowIcon:after{left:2px;top:0;width:32px;height:22px;border:1px solid currentColor;opacity:.35}
+
+.sprayCan3d{position:fixed;z-index:35;right:34px;bottom:112px;width:90px;height:210px;transform-style:preserve-3d;transform:perspective(700px) rotateX(-8deg) rotateY(-18deg);transition:.25s;pointer-events:none}
+.sprayCan3d.shake{animation:canShake .36s ease}
+.sprayCan3d.empty{filter:saturate(.65) brightness(.82)}
+@keyframes canShake{0%,100%{transform:perspective(700px) rotateX(-8deg) rotateY(-18deg) translateX(0)}20%{transform:perspective(700px) rotateX(-4deg) rotateY(-28deg) translateX(-8px)}55%{transform:perspective(700px) rotateX(-12deg) rotateY(-10deg) translateX(8px)}}
+.canCap{position:absolute;left:21px;top:0;width:48px;height:32px;border-radius:12px 12px 4px 4px;background:linear-gradient(90deg,#111,#555,#eee,#333);box-shadow:inset -8px 0 12px rgba(0,0,0,.35)}
+.canNozzle{position:absolute;left:34px;top:-10px;width:22px;height:15px;border-radius:8px;background:#eee;box-shadow:inset -5px 0 8px rgba(0,0,0,.35)}
+.canBody{position:absolute;left:8px;top:28px;width:74px;height:158px;border-radius:24px 24px 18px 18px;background:linear-gradient(90deg,#222 0%,var(--canColor,#ff2d55) 26%,#fff 50%,var(--canColor,#ff2d55) 72%,#1a1a1a 100%);box-shadow:inset -18px 0 24px rgba(0,0,0,.45),inset 10px 0 18px rgba(255,255,255,.24),0 22px 40px rgba(0,0,0,.35);overflow:hidden}
+.canShine{position:absolute;left:12px;top:0;width:12px;height:100%;background:rgba(255,255,255,.33);filter:blur(2px)}
+.canLabel{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%) rotate(-90deg);display:flex;align-items:center;gap:9px;color:#111;background:rgba(255,255,255,.75);border-radius:999px;padding:8px 12px;font-weight:950;white-space:nowrap}
+.canLabel span{font-size:11px;letter-spacing:.12em}
+.canLabel strong{font-size:17px}
+.canBase{position:absolute;left:15px;bottom:0;width:60px;height:22px;border-radius:50%;background:linear-gradient(90deg,#111,#555,#eee,#333);box-shadow:0 8px 22px rgba(0,0,0,.38)}
+
+.lowPaintNotice{position:fixed;z-index:50;right:28px;bottom:335px;max-width:240px;padding:11px 14px;border-radius:999px;background:rgba(10,10,13,.78);border:1px solid rgba(183,255,56,.35);color:var(--ink);font-size:13px;font-weight:850;backdrop-filter:blur(16px);opacity:0;transform:translateY(8px);transition:.22s;pointer-events:none}
+.lowPaintNotice.show{opacity:1;transform:translateY(0)}
+
+.practicePanel{position:fixed;z-index:45;right:24px;top:105px;width:min(340px,calc(100vw - 48px));padding:18px;border-radius:26px;background:rgba(10,10,13,.86);border:1px solid var(--line);backdrop-filter:blur(22px);box-shadow:0 30px 100px rgba(0,0,0,.42);transform:translateX(calc(100% + 40px));transition:.22s}
+.practicePanel.open{transform:translateX(0)}
+.practiceHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.practiceHead strong{font-size:20px;letter-spacing:-.04em}
+#closePracticeBtn{width:34px;height:34px;border-radius:999px;background:rgba(255,255,255,.12);color:white;font-size:22px}
+.practicePanel p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.4}
+.practicePanel button:not(#closePracticeBtn){display:block;width:100%;height:40px;margin-top:8px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);color:white;font-weight:850;text-align:left;padding:0 12px}
+
+.toast{position:fixed;left:50%;top:22px;z-index:100;transform:translate(-50%,-10px);padding:12px 16px;border-radius:999px;background:rgba(10,10,13,.78);border:1px solid var(--line);opacity:0;transition:.2s;pointer-events:none;font-weight:850}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:900px){
+  .wallGrid{grid-template-columns:1fr;max-height:70vh;overflow:auto}
+  .wallCard{height:190px;min-height:190px}
+  .toolbar{justify-content:flex-start}
+  .cityPanel{right:14px;left:14px;width:auto}
+  .sprayCan3d{right:16px;bottom:130px;transform:scale(.82) perspective(700px) rotateX(-8deg) rotateY(-18deg)}
+  .globeHint{display:none}
+}
+
+
+
+
+/* Stable embedded wall plates: no external image dependency */
+.wallCard:after {
+  content: "WALL PLATE";
+}
+
+.wallPhoto {
+  background-size: cover;
+  background-position: center center;
+  transform: scale(1.04);
+  transform-origin: center center;
+}
+
+.wallPhoto:after {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,.045), transparent 22%),
+    linear-gradient(0deg, rgba(0,0,0,.10), rgba(0,0,0,.08));
+}
+
+#paintCanvas {
+  filter: saturate(.96) contrast(1.02);
+  will-change: auto;
+}
+
+#cursorCanvas {
+  will-change: auto;
+}
+
+.toolbar,
+.practicePanel,
+.cityCard,
+.wallCard {
+  backdrop-filter: blur(10px);
+}
+
+
+/* Real local wall photo assets */
+.wallCard.realPhotoWall:after {
+  content: "REAL PHOTO";
+  letter-spacing: .04em;
+}
+
+.wallPhoto {
+  background-size: cover;
+  background-position: center center;
+  transform: scale(1.03);
+  transform-origin: center center;
+}
+
+/* keep the loaded wall dominant and crop away most ground/sky */
+.wallPhoto:after {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,.045), transparent 22%),
+    linear-gradient(0deg, rgba(0,0,0,.10), rgba(0,0,0,.08));
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The World Is Your Wall</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <section id="introScene" class="scene active">
+      <div class="noise"></div>
+      <div class="introInner">
+        <div class="miniArtist">🧑‍🎨</div>
+        <p class="eyebrow">Interactive Graffiti Experience</p>
+        <h1>THE WORLD IS YOUR WALL.</h1>
+        <p class="subtitle">Choose a city. Pick a real wall. Spray your mark.</p>
+        <button id="startBtn" class="primaryBtn">Start</button>
+      </div>
+    </section>
+
+    <section id="globeScene" class="scene">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">Step 01</p>
+          <h2>Choose a City</h2>
+        </div>
+        <button class="ghostBtn backBtn" data-target="introScene">Back</button>
+      </div>
+
+      <div id="globeWrap"></div>
+
+      <div id="cityPanel" class="cityPanel">
+        <button class="cityCard" data-city="paris">🇫🇷 <strong>Paris</strong><span>Belleville / street walls</span></button>
+        <button class="cityCard" data-city="berlin">🇩🇪 <strong>Berlin</strong><span>Wall culture / concrete</span></button>
+        <button class="cityCard" data-city="newyork">🇺🇸 <strong>New York</strong><span>Brooklyn / mural walls</span></button>
+        <button class="cityCard" data-city="london">🇬🇧 <strong>London</strong><span>Shoreditch / paste-up walls</span></button>
+        <button class="cityCard" data-city="saopaulo">🇧🇷 <strong>São Paulo</strong><span>Beco do Batman / color walls</span></button>
+      </div>
+
+      <div class="globeHint">Drag globe · click city pin or card</div>
+    </section>
+
+    <section id="wallScene" class="scene">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">Step 02</p>
+          <h2 id="wallTitle">Choose a Wall</h2>
+        </div>
+        <button class="ghostBtn backBtn" data-target="globeScene">Back</button>
+      </div>
+
+      <div id="wallGrid" class="wallGrid"></div>
+    </section>
+
+    <section id="paintScene" class="scene">
+      <div id="wallPhoto" class="wallPhoto"></div>
+      <canvas id="paintCanvas"></canvas>
+      <canvas id="guideCanvas"></canvas>
+      <canvas id="cursorCanvas"></canvas>
+
+      <div class="paintTop">
+        <button class="ghostBtn backBtn" data-target="wallScene">Walls</button>
+        <div>
+          <p class="eyebrow">Step 03</p>
+          <h2 id="paintTitle">Paint</h2>
+        </div>
+      </div>
+
+      <div id="sprayCan3d" class="sprayCan3d">
+        <div class="canCap"></div>
+        <div class="canNozzle"></div>
+        <div class="canBody">
+          <div class="canShine"></div>
+          <div class="canLabel">
+            <span>SPRAY</span>
+            <strong id="canPercent">100%</strong>
+          </div>
+        </div>
+        <div class="canBase"></div>
+      </div>
+
+      <div id="lowPaintNotice" class="lowPaintNotice">
+        Low pressure. Shake the can.
+      </div>
+
+      <aside id="practicePanel" class="practicePanel">
+        <div class="practiceHead">
+          <strong>Practice Tag Lab</strong>
+          <button id="closePracticeBtn">×</button>
+        </div>
+        <p>Trace original graffiti practice guides. No copied artist signatures.</p>
+        <button class="guideBtn" data-guide="bubble">Bubble Tag</button>
+        <button class="guideBtn" data-guide="wild">Wildstyle Arrows</button>
+        <button class="guideBtn" data-guide="crown">Crown Mark</button>
+        <button class="guideBtn" data-guide="drip">Drip Handstyle</button>
+        <button class="guideBtn" data-guide="star">Star Marker</button>
+        <button id="clearGuideBtn">Clear Guide</button>
+      </aside>
+
+      <div class="toolbar">
+        <input id="colorPicker" type="color" value="#ff2d55" />
+
+        <select id="capSelect" class="hiddenSelect">
+          <option value="skinny">Skinny</option>
+          <option value="basic" selected>Basic</option>
+          <option value="fat">Fat</option>
+          <option value="drip">Drip</option>
+          <option value="glow">Glow</option>
+        </select>
+
+        <div class="capIcons">
+          <button class="capBtn" data-cap="skinny" title="Skinny Cap"><span class="capIcon skinnyIcon"></span><em>Skinny</em></button>
+          <button class="capBtn active" data-cap="basic" title="Basic Cap"><span class="capIcon basicIcon"></span><em>Basic</em></button>
+          <button class="capBtn" data-cap="fat" title="Fat Cap"><span class="capIcon fatIcon"></span><em>Fat</em></button>
+          <button class="capBtn" data-cap="drip" title="Drip Cap"><span class="capIcon dripIcon"></span><em>Drip</em></button>
+          <button class="capBtn" data-cap="glow" title="Glow Cap"><span class="capIcon glowIcon"></span><em>Glow</em></button>
+        </div>
+
+        <label class="pressureLabel">Pressure <input id="pressureRange" type="range" min="0.5" max="2.8" step="0.1" value="1.2"></label>
+        <button id="practiceBtn" class="toolBtn">Practice</button>
+        <button id="shakeBtn" class="toolBtn">Shake</button>
+        <button id="undoBtn" class="toolBtn">Undo</button>
+        <button id="clearBtn" class="toolBtn danger">Clear</button>
+        <button id="saveBtn" class="toolBtn save">Save</button>
+      </div>
+    </section>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
